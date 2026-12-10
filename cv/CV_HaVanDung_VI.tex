@@ -1,0 +1,172 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=1.05cm,bottom=1.15cm,left=1.15cm,right=1.15cm]{geometry}
+\usepackage{fontspec}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{microtype}
+
+\setmainfont{Inter}[Ligatures=TeX]
+
+
+\definecolor{ink}{HTML}{14192A}
+\definecolor{accent}{HTML}{3B3BB5}
+\definecolor{muted}{HTML}{5A657A}
+\definecolor{rule}{HTML}{C9D1DE}
+
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent,
+  pdftitle={Ha Van Dung - Fullstack Engineer CV (VI)}, pdfauthor={Ha Van Dung}}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\raggedbottom \raggedright
+\color{ink}
+\linespread{1.04}
+
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\scriptsize\color{muted}Ha Van Dung \textbar{} Fullstack Engineer, AI Applications}
+\fancyfoot[R]{\scriptsize\color{muted}Trang \thepage/\pageref*{LastPage}}
+\setlength{\footskip}{16pt}
+
+\titleformat{\section}{\normalsize\bfseries\color{accent}}{}{0pt}{}
+  [{\vspace{1.5pt}\color{rule}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{13pt}{5pt}
+
+% Gap between two entries inside a section. Entries are dense blocks, so they
+% need clearly more air between them than between their own lines, otherwise
+% one project runs straight into the next.
+\newcommand{\blockgap}{\vspace{8pt}}
+
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill\textbf{\color{muted}\small #3}\par\vspace{1pt}
+  {\color{accent}\small #2}\hfill{\color{muted}\scriptsize #4}\par\vspace{2.5pt}}
+\newcommand{\stackline}[2]{{\scriptsize\color{muted}\textbf{#1:} #2}\par\vspace{2pt}}
+\newenvironment{pts}{\begin{itemize}[leftmargin=12pt,label=\textcolor{accent}{\scriptsize\textbullet},
+  itemsep=2.2pt,topsep=3pt,parsep=0pt,partopsep=0pt]}{\end{itemize}}
+
+\begin{document}
+\begin{center}
+{\fontsize{19}{21}\selectfont\bfseries\color{ink}HÀ VĂN DŨNG}\par\vspace{2pt}
+{\normalsize\bfseries\color{accent}Fullstack Engineer — AI Applications}\par\vspace{3pt}
+{\small TP. Hồ Chí Minh, Việt Nam \textbar{} \href{tel:+84327250461}{+84 32 725 0461} \textbar{} \href{mailto:dungken2211@gmail.com}{dungken2211@gmail.com}}\par\vspace{1pt}
+{\small \href{https://dungken.github.io}{dungken.github.io} \textbar{} \href{https://github.com/dungken}{github.com/dungken} \textbar{} \href{https://linkedin.com/in/dungdev}{linkedin.com/in/dungdev}}
+\end{center}\vspace{2pt}
+\section{TÓM TẮT}
+{\small Kỹ sư fullstack với 20 tháng kinh nghiệm thực tế qua 4 công ty, làm chính trên .NET và React, dùng Python cho phần AI. Đã bàn giao hệ thống phục vụ hơn 76.000 người dùng thật, xây nền tảng quản lý giải đấu có đồng bộ thời gian thực nhiều thiết bị, và tự vận hành một sản phẩm học tiếng Nhật của riêng mình. Quan tâm tới việc đưa AI vào đúng chỗ trong luồng nghiệp vụ, kèm kiến trúc sạch, truy vấn nhanh và test có ý nghĩa.}
+\section{KINH NGHIỆM LÀM VIỆC}
+\entry{IVC ISB Japan}{Fullstack Developer (.NET / React)}{09/2026 – 10/2026}{Toàn thời gian · TP.HCM}
+\stackline{Công nghệ}{.NET, React, SQL Server, Background jobs, OpenClaw, LLM}
+\begin{pts}\small
+\item Làm trực tiếp với khách Nhật trên hệ thống đặt lịch hẹn khám cho các phòng khám y tế.
+\item Nhận task trải nhiều tầng: backend, job chạy nền, tối ưu truy vấn, phân trang và testing.
+\item Tham gia dự án R\&D nội bộ: thu thập và phân tích log website phục vụ marketing, kèm chatbot.
+\item Code luồng tích hợp OpenClaw với chatbot; viết hook lọc đầu vào người dùng theo hai lớp — lọc từ khoá rồi lọc bằng AI.
+\end{pts}
+\blockgap
+\entry{SST — Smart Sports Tablet}{Fullstack Engineer (.NET / Vue / Flutter)}{01/2026 – Hiện tại}{Toàn thời gian · Remote · Team 3 người}
+\stackline{Công nghệ}{.NET 9, EF Core, SQL Server, CQRS/MediatR, Vue 3, Flutter, BLoC, SignalR, SQLite, NUnit}
+\begin{pts}\small
+\item Phụ trách phần fullstack của nền tảng quản lý giải đấu và câu lạc bộ bida, làm cùng một techlead và một bạn mobile.
+\item Dựng backend .NET 9 theo Clean Architecture và CQRS/MediatR cho giải đấu, chấm điểm trận, bốc thăm, nhánh loại trực tiếp đơn và đôi, ca làm, chấm công, lương, khách thân thiết.
+\item Đồng bộ điểm thời gian thực giữa nhiều tablet qua SignalR, kèm idempotency chống thao tác trùng và tự nối lại khi mạng chập chờn.
+\item Làm luồng app tablet bằng Flutter với BLoC/Cubit và SQLite; xử lý cả lỗi đóng gói Gradle/JNI.
+\item Viết test nghiệp vụ bằng NUnit, Moq và FluentAssertions. Hệ thống hiện quản lý 29 giải đấu và 149 người dùng.
+\end{pts}
+\blockgap
+\entry{UEH University}{Backend Developer}{08/2025 – 12/2025}{Bán thời gian · Remote · Làm một mình, có Senior review}
+\stackline{Công nghệ}{.NET 9, ASP.NET Core, EF Core, SQL Server, CQRS/MediatR, FluentValidation, AutoMapper, jQuery}
+\begin{pts}\small
+\item Hiện đại hoá cổng việc làm của Trường ĐH Kinh tế TP.HCM: chuyển hai cổng (ứng viên và quản trị) từ .NET cũ lên .NET 9.
+\item Làm trên hơn 60 bảng SQL Server phục vụ 76.000+ ứng viên và 3.000 doanh nghiệp, kèm migration, sao lưu và bảo đảm toàn vẹn dữ liệu.
+\item Hiện thực luồng tuyển dụng với CQRS/MediatR, FluentValidation và AutoMapper; dựng dịch vụ gửi email qua hàng đợi nền.
+\item Toàn bộ code đi qua review của Senior, bám kiến trúc và quy trình release của khách.
+\end{pts}
+\blockgap
+\entry{ITBee Solutions}{Backend Developer Intern}{04/2025 – 06/2025}{Thực tập · Bán thời gian}
+\stackline{Công nghệ}{ABP Framework, ASP.NET Core, SQL Server, Unit Testing, Agile/Scrum}
+\begin{pts}\small
+\item Tham gia xây dựng ứng dụng web quy mô lớn trên ABP Framework và ASP.NET Core.
+\item Thiết kế database schema và viết unit test, giữ độ bao phủ trên 80\%.
+\item Làm quen quy trình Agile/Scrum và chuẩn code review của công ty.
+\end{pts}
+\section{DỰ ÁN}
+\entry{CV Assistant}{Khoá luận tốt nghiệp · Giải Ba NCKH 2025–2026}{}{}
+\stackline{Công nghệ}{Python 3.12, FastAPI, PostgreSQL, React 19, TypeScript, AHP/WSM, LLM, Docker}
+\stackline{Liên kết}{\href{https://cv-assistant-7yr.pages.dev/}{Bản chạy} \textbar{} \href{https://github.com/dungken/cv-assistant}{Mã nguồn}}
+\begin{pts}\small
+\item Khung đánh giá CV 8 chiều độc lập, tổng hợp bằng WSM với bộ trọng số suy ra bằng AHP riêng cho từng cấp độ kinh nghiệm; kỳ vọng kinh nghiệm và tập kỹ năng lý tưởng tự tinh chỉnh theo dữ liệu thị trường.
+\item Crawler thu thập JD từ ITviec và TopCV (tuân thủ robots.txt), chuẩn hoá và khử trùng lặp chéo nguồn theo job\_group\_id trên PostgreSQL; snapshot khoảng 2.000 JD, cập nhật hằng ngày.
+\item Skill Ontology song ngữ Việt–Anh tự mở rộng: khoảng 450 kỹ năng thuộc 15 nhóm, hơn 170 alias; đường ống Layered Extraction kết hợp trích xuất tất định với LLM, có Human-in-the-loop qua Ontology Gate.
+\item Cascade Matching cho đối sánh CV–JD giải thích được, kèm phân hệ Market Intelligence và Skill Premium Index theo lương.
+\item Kiểm chứng trên hơn 40 CV (5 vai trò × 3 cấp độ) bằng Cohen's d, kiểm tra tính đơn điệu và Sensitivity Analysis (Monte Carlo, nhiễu trọng số ±30\%); đo độ trễ p50/p95, RAM và chi phí vận hành.
+\end{pts}
+\blockgap
+\entry{DungKen Nihongo}{Sản phẩm cá nhân · Đang vận hành}{}{}
+\stackline{Công nghệ}{React, Vite, PWA, Python, Spaced repetition}
+\stackline{Liên kết}{\href{https://dunghoctiengnhat.com}{Bản chạy}}
+\begin{pts}\small
+\item Tự thiết kế, tự code và tự vận hành toàn bộ: nội dung, giao diện và hạ tầng.
+\item Nội dung đã dựng: 1.872 bài học, 6.813 từ vựng, 1.182 kanji, 524 mẫu ngữ pháp, 47 bài đọc và 20 đề thi thử.
+\item Ôn tập giãn cách tự nhắc đúng chữ sắp quên; cài được như ứng dụng qua PWA, học thử không cần tài khoản.
+\end{pts}
+\blockgap
+\entry{SST Billiard Platform}{Sản phẩm thương mại · Mã nguồn thuộc NDA}{}{}
+\stackline{Công nghệ}{.NET 9, Clean Architecture, CQRS/MediatR, Vue 3, Flutter, SignalR, SQL Server}
+\begin{pts}\small
+\item Nền tảng quản lý giải đấu và câu lạc bộ bida: web quản trị Vue 3, app tablet Flutter, backend .NET 9.
+\item Bốc thăm thủ công, nhánh loại trực tiếp đơn và đôi, xếp lịch, xuất PDF, theo dõi nhiều bàn cùng lúc qua Live TV View.
+\item Khách thân thiết tính theo thời gian chơi thực, trừ lúc tạm dừng và khởi động.
+\end{pts}
+\blockgap
+\entry{UEH Job Portal}{Dự án migration · ĐH Kinh tế TP.HCM}{}{}
+\stackline{Công nghệ}{.NET 9, ASP.NET Core, EF Core, SQL Server, CQRS/MediatR, jQuery}
+\stackline{Liên kết}{\href{https://vieclam.ueh.edu.vn/}{Cổng ứng viên} \textbar{} \href{https://vieclamadmin.ueh.edu.vn/}{Cổng quản trị}}
+\begin{pts}\small
+\item Migration cả cổng ứng viên lẫn cổng quản trị từ .NET cũ lên .NET 9, phục vụ 76.000+ ứng viên và 3.000 doanh nghiệp.
+\item Hơn 60 bảng SQL Server, kèm script migration, sao lưu và kiểm tra toàn vẹn dữ liệu; dịch vụ email tự động qua hàng đợi nền.
+\end{pts}
+\blockgap
+\entry{Speaking English with AI}{Dự án nhóm 4 người}{}{}
+\stackline{Công nghệ}{Flutter, Dart, Clean Architecture, BLoC, GetIt, Hive}
+\stackline{Liên kết}{\href{https://github.com/dungken/MyResume/tree/master/Frontend/speaking-english-with-ai}{Mã nguồn}}
+\begin{pts}\small
+\item Luyện nói theo tình huống: ghi âm, chuyển thành văn bản, AI nhận xét phát âm, ngữ pháp, từ vựng và độ trôi chảy.
+\end{pts}
+\blockgap
+\entry{Hệ tri thức Ontology}{Giải Ba NCKH 2023–2024}{}{}
+\stackline{Công nghệ}{Java, Spring Boot, Spring Security, React 18, TypeScript, MySQL}
+\stackline{Liên kết}{\href{https://github.com/dungken/MyResume/tree/master/Frontend/scientific-research}{Mã nguồn}}
+\begin{pts}\small
+\item Hệ thống web dựa trên ontology để giải bài toán Toán rời rạc, có lý thuyết, ví dụ, bài viết, thảo luận và phân quyền JWT.
+\end{pts}
+\blockgap
+\entry{VinCharge}{Nền tảng đăng ký sạc xe điện}{}{}
+\stackline{Công nghệ}{Java 17, Spring Boot, PostgreSQL, Flyway, Flutter, VNPay}
+\stackline{Liên kết}{\href{https://github.com/dungken/vincharge-subscription}{Mã nguồn}}
+\begin{pts}\small
+\item Tích hợp VNPay với ký HMAC-SHA512 và IPN để xác nhận giao dịch thời gian thực; xác thực JWT và quản lý hợp đồng, hạn mức, lịch sử tiêu thụ.
+\end{pts}
+\section{HỌC VẤN}
+\entry{Cử nhân Công nghệ Thông tin}{Đại học Giao thông Vận tải TP. Hồ Chí Minh}{2022 – 2026 · Đã tốt nghiệp}{}
+{\small Khoá luận: đánh giá CV ngành CNTT đa tiêu chí, giải thích được, bằng AHP và WSM.}
+\section{THÀNH TÍCH}
+\begin{pts}\small
+\item \textbf{Giải Ba Nghiên cứu Khoa học Sinh viên}, năm học 2025–2026 — đánh giá CV đa tiêu chí bằng AHP/WSM.
+\item \textbf{Giải Ba Nghiên cứu Khoa học Sinh viên}, năm học 2023–2024 — hệ tri thức Ontology cho Toán rời rạc.
+\item \textbf{ICPC Vietnam National 2024} — Honorable Mention, đội UTC2\_Fighter (ĐH Giao thông Vận tải TP.HCM).
+\item \textbf{39 video thuật toán} giải bộ Leetcode Top Interview 150 bằng Java, tự quay và xuất bản trên YouTube.
+\end{pts}
+\section{KỸ NĂNG}
+\stackline{Ngôn ngữ}{C\#, TypeScript/JavaScript, Python, Java 17, Dart, SQL}
+\stackline{Backend}{.NET 9, ASP.NET Core, EF Core, CQRS/MediatR, FastAPI, Spring Boot, Node.js/Express}
+\stackline{Frontend \& Mobile}{React, Vue 3, TypeScript, Flutter, BLoC/Cubit, Tailwind CSS, jQuery}
+\stackline{Dữ liệu \& tích hợp}{SQL Server, PostgreSQL, MySQL, MongoDB, SQLite, REST, SignalR, Socket.IO, JWT/OAuth2/RBAC}
+\stackline{AI \& tự động hoá}{LLM API (OpenAI, Groq), RAG, skill ontology, prompt pipeline, OpenClaw hooks, crawler \& scheduler}
+\stackline{Chất lượng \& công cụ}{Clean Architecture, NUnit, Moq, FluentAssertions, Git, Docker, Linux, CI/CD}
+\section{NGÔN NGỮ}
+{\small \textbf{Tiếng Việt:} Bản ngữ \quad|\quad \textbf{Tiếng Anh:} Đọc viết tài liệu kỹ thuật tốt, giao tiếp công việc được \quad|\quad \textbf{Tiếng Nhật:} Giao tiếp công việc cơ bản, đang ôn JLPT}
+\end{document}

@@ -1,0 +1,172 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=1.05cm,bottom=1.15cm,left=1.15cm,right=1.15cm]{geometry}
+\usepackage{fontspec}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{microtype}
+
+\setmainfont{Inter}[Ligatures=TeX]
+
+
+\definecolor{ink}{HTML}{14192A}
+\definecolor{accent}{HTML}{3B3BB5}
+\definecolor{muted}{HTML}{5A657A}
+\definecolor{rule}{HTML}{C9D1DE}
+
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent,
+  pdftitle={Ha Van Dung - Fullstack Engineer CV (EN)}, pdfauthor={Ha Van Dung}}
+
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\raggedbottom \raggedright
+\color{ink}
+\linespread{1.04}
+
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\scriptsize\color{muted}Ha Van Dung \textbar{} Fullstack Engineer, AI Applications}
+\fancyfoot[R]{\scriptsize\color{muted}Page \thepage/\pageref*{LastPage}}
+\setlength{\footskip}{16pt}
+
+\titleformat{\section}{\normalsize\bfseries\color{accent}}{}{0pt}{}
+  [{\vspace{1.5pt}\color{rule}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{13pt}{5pt}
+
+% Gap between two entries inside a section. Entries are dense blocks, so they
+% need clearly more air between them than between their own lines, otherwise
+% one project runs straight into the next.
+\newcommand{\blockgap}{\vspace{8pt}}
+
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill\textbf{\color{muted}\small #3}\par\vspace{1pt}
+  {\color{accent}\small #2}\hfill{\color{muted}\scriptsize #4}\par\vspace{2.5pt}}
+\newcommand{\stackline}[2]{{\scriptsize\color{muted}\textbf{#1:} #2}\par\vspace{2pt}}
+\newenvironment{pts}{\begin{itemize}[leftmargin=12pt,label=\textcolor{accent}{\scriptsize\textbullet},
+  itemsep=2.2pt,topsep=3pt,parsep=0pt,partopsep=0pt]}{\end{itemize}}
+
+\begin{document}
+\begin{center}
+{\fontsize{19}{21}\selectfont\bfseries\color{ink}HA VAN DUNG}\par\vspace{2pt}
+{\normalsize\bfseries\color{accent}Fullstack Engineer — AI Applications}\par\vspace{3pt}
+{\small Ho Chi Minh City, Vietnam \textbar{} \href{tel:+84327250461}{+84 32 725 0461} \textbar{} \href{mailto:dungken2211@gmail.com}{dungken2211@gmail.com}}\par\vspace{1pt}
+{\small \href{https://dungken.github.io}{dungken.github.io} \textbar{} \href{https://github.com/dungken}{github.com/dungken} \textbar{} \href{https://linkedin.com/in/dungdev}{linkedin.com/in/dungdev}}
+\end{center}\vspace{2pt}
+\section{SUMMARY}
+{\small Fullstack engineer with 20 months of professional experience across four companies, working mainly in .NET and React with Python on the AI side. Delivered systems serving 76,000+ real users, built a tournament platform with real-time multi-device synchronization, and designs, builds and runs a Japanese-learning product of my own. Focused on putting AI where it actually belongs in a workflow, backed by clean architecture, fast queries and tests that mean something.}
+\section{EXPERIENCE}
+\entry{IVC ISB Japan}{Fullstack Developer (.NET / React)}{Sep 2026 – Oct 2026}{Full-time · Ho Chi Minh City}
+\stackline{Stack}{.NET, React, SQL Server, background jobs, OpenClaw, LLM}
+\begin{pts}\small
+\item Worked directly with the Japanese client on an appointment booking system for medical clinics.
+\item Took on tasks across the stack: backend, background jobs, query optimization, pagination and testing.
+\item Joined an internal R\&D project collecting and analysing website logs for marketing, with a chatbot on top.
+\item Implemented the OpenClaw integration flow for the chatbot and wrote hooks filtering user input in two layers — keyword matching first, then an AI filter.
+\end{pts}
+\blockgap
+\entry{SST — Smart Sports Tablet}{Fullstack Engineer (.NET / Vue / Flutter)}{Jan 2026 – Present}{Full-time · Remote · Team of 3}
+\stackline{Stack}{.NET 9, EF Core, SQL Server, CQRS/MediatR, Vue 3, Flutter, BLoC, SignalR, SQLite, NUnit}
+\begin{pts}\small
+\item Own the fullstack side of a billiard tournament and club management platform, alongside a tech lead and a mobile developer.
+\item Built the .NET 9 backend on Clean Architecture and CQRS/MediatR for tournaments, match scoring, draws, single and double elimination brackets, shifts, attendance, payroll and loyalty.
+\item Real-time score synchronization across multiple tablets over SignalR, with backend idempotency against duplicate operations and automatic rejoin on unstable networks.
+\item Built Flutter tablet flows with BLoC/Cubit and SQLite, including debugging Gradle/JNI packaging issues.
+\item Covered business flows with NUnit, Moq and FluentAssertions. The system currently manages 29 tournaments and 149 users.
+\end{pts}
+\blockgap
+\entry{UEH University}{Backend Developer}{Aug 2025 – Dec 2025}{Part-time · Remote · Solo delivery, senior-reviewed}
+\stackline{Stack}{.NET 9, ASP.NET Core, EF Core, SQL Server, CQRS/MediatR, FluentValidation, AutoMapper, jQuery}
+\begin{pts}\small
+\item Modernized the career portal of the University of Economics HCMC, migrating both the candidate and admin portals from legacy .NET to .NET 9.
+\item Worked across 60+ SQL Server tables serving 76,000+ candidates and 3,000 companies, including migrations, backups and data-integrity checks.
+\item Implemented recruitment workflows with CQRS/MediatR, FluentValidation and AutoMapper, plus a queued background email service.
+\item Every change went through senior code review, following the client's architecture and release process.
+\end{pts}
+\blockgap
+\entry{ITBee Solutions}{Backend Developer Intern}{Apr 2025 – Jun 2025}{Internship · Part-time}
+\stackline{Stack}{ABP Framework, ASP.NET Core, SQL Server, unit testing, Agile/Scrum}
+\begin{pts}\small
+\item Contributed to large-scale web applications built on ABP Framework and ASP.NET Core.
+\item Designed database schemas and wrote unit tests, keeping coverage above 80\%.
+\item Learned the company's Agile/Scrum process and code review standards.
+\end{pts}
+\section{PROJECTS}
+\entry{CV Assistant}{Graduation thesis · Third Prize, Student Research 2025–2026}{}{}
+\stackline{Stack}{Python 3.12, FastAPI, PostgreSQL, React 19, TypeScript, AHP/WSM, LLM, Docker}
+\stackline{Links}{\href{https://cv-assistant-7yr.pages.dev/}{Live} \textbar{} \href{https://github.com/dungken/cv-assistant}{Source}}
+\begin{pts}\small
+\item An eight-dimension CV assessment framework aggregated with WSM, using AHP-derived weights calibrated per experience level; experience expectations and ideal skill sets auto-tune from live market data.
+\item Crawlers collect job descriptions from ITviec and TopCV (respecting robots.txt), normalize and deduplicate across sources by job\_group\_id into PostgreSQL; a rolling snapshot of roughly 2,000 postings, refreshed daily.
+\item A self-extending bilingual Vietnamese-English skill ontology: around 450 skills across 15 groups with 170+ aliases; a layered extraction pipeline pairs deterministic parsing with an LLM, gated by human-in-the-loop review.
+\item Cascade matching gives explainable CV-to-JD fit, alongside a Market Intelligence module and a salary-based Skill Premium Index.
+\item Validated across 40+ CVs (5 roles x 3 levels) using Cohen's d, monotonicity checks and sensitivity analysis (Monte Carlo, $\pm$30\% weight perturbation); latency p50/p95, RAM and running cost measured.
+\end{pts}
+\blockgap
+\entry{DungKen Nihongo}{Personal product · Live and running}{}{}
+\stackline{Stack}{React, Vite, PWA, Python, spaced repetition}
+\stackline{Links}{\href{https://dunghoctiengnhat.com}{Live}}
+\begin{pts}\small
+\item Designed, built and operated entirely by me: content, interface and infrastructure.
+\item Content shipped: 1,872 lessons, 6,813 vocabulary items, 1,182 kanji, 524 grammar patterns, 47 reading passages and 20 mock exams.
+\item Spaced repetition surfaces exactly the items about to be forgotten; installable as a PWA, with a free tier that needs no account.
+\end{pts}
+\blockgap
+\entry{SST Billiard Platform}{Commercial product · Source under NDA}{}{}
+\stackline{Stack}{.NET 9, Clean Architecture, CQRS/MediatR, Vue 3, Flutter, SignalR, SQL Server}
+\begin{pts}\small
+\item Tournament and club management for billiard venues: Vue 3 admin web, Flutter tablet app, .NET 9 backend.
+\item Manual draws, single and double elimination brackets, scheduling, PDF output and live multi-table monitoring.
+\item Loyalty tracking based on actual play time, excluding pauses and warm-up.
+\end{pts}
+\blockgap
+\entry{UEH Job Portal}{Migration project · University of Economics HCMC}{}{}
+\stackline{Stack}{.NET 9, ASP.NET Core, EF Core, SQL Server, CQRS/MediatR, jQuery}
+\stackline{Links}{\href{https://vieclam.ueh.edu.vn/}{Candidate portal} \textbar{} \href{https://vieclamadmin.ueh.edu.vn/}{Admin portal}}
+\begin{pts}\small
+\item Migrated both the candidate and admin portals from legacy .NET to .NET 9, serving 76,000+ candidates and 3,000 companies.
+\item 60+ SQL Server tables with migration scripts, backups and integrity verification; automated email delivery through a background queue.
+\end{pts}
+\blockgap
+\entry{Speaking English with AI}{Team project, four developers}{}{}
+\stackline{Stack}{Flutter, Dart, Clean Architecture, BLoC, GetIt, Hive}
+\stackline{Links}{\href{https://github.com/dungken/MyResume/tree/master/Frontend/speaking-english-with-ai}{Source}}
+\begin{pts}\small
+\item Scenario-based speaking practice: record, transcribe, and get AI feedback on pronunciation, grammar, vocabulary and fluency.
+\end{pts}
+\blockgap
+\entry{Ontology Knowledge System}{Third Prize, Student Research 2023–2024}{}{}
+\stackline{Stack}{Java, Spring Boot, Spring Security, React 18, TypeScript, MySQL}
+\stackline{Links}{\href{https://github.com/dungken/MyResume/tree/master/Frontend/scientific-research}{Source}}
+\begin{pts}\small
+\item An ontology-driven web system for discrete mathematics, with theory, examples, articles, discussion and JWT-based roles.
+\end{pts}
+\blockgap
+\entry{VinCharge}{EV charging subscription platform}{}{}
+\stackline{Stack}{Java 17, Spring Boot, PostgreSQL, Flyway, Flutter, VNPay}
+\stackline{Links}{\href{https://github.com/dungken/vincharge-subscription}{Source}}
+\begin{pts}\small
+\item VNPay integration with HMAC-SHA512 signing and IPN for real-time transaction confirmation; JWT authentication, contracts, subscription limits and consumption history.
+\end{pts}
+\section{EDUCATION}
+\entry{Bachelor of Information Technology}{University of Transport and Communications, Ho Chi Minh City}{2022 – 2026 · Graduated}{}
+{\small Thesis: explainable multi-criteria assessment of IT resumes using AHP and WSM.}
+\section{ACHIEVEMENTS}
+\begin{pts}\small
+\item \textbf{Third Prize, Student Scientific Research} 2025–2026 — multi-criteria CV assessment with AHP/WSM.
+\item \textbf{Third Prize, Student Scientific Research} 2023–2024 — ontology knowledge system for discrete mathematics.
+\item \textbf{ICPC Vietnam National 2024} — Honorable Mention, team UTC2\_Fighter (University of Transport and Communications HCMC).
+\item \textbf{39 algorithm videos} solving the Leetcode Top Interview 150 set in Java, recorded and published on YouTube.
+\end{pts}
+\section{SKILLS}
+\stackline{Languages}{C\#, TypeScript/JavaScript, Python, Java 17, Dart, SQL}
+\stackline{Backend}{.NET 9, ASP.NET Core, EF Core, CQRS/MediatR, FastAPI, Spring Boot, Node.js/Express}
+\stackline{Frontend \& mobile}{React, Vue 3, TypeScript, Flutter, BLoC/Cubit, Tailwind CSS, jQuery}
+\stackline{Data \& integration}{SQL Server, PostgreSQL, MySQL, MongoDB, SQLite, REST, SignalR, Socket.IO, JWT/OAuth2/RBAC}
+\stackline{AI \& automation}{LLM APIs (OpenAI, Groq), RAG, skill ontologies, prompt pipelines, OpenClaw hooks, crawlers \& schedulers}
+\stackline{Quality \& tooling}{Clean Architecture, NUnit, Moq, FluentAssertions, Git, Docker, Linux, CI/CD}
+\section{LANGUAGES}
+{\small \textbf{Vietnamese:} Native \quad|\quad \textbf{English:} Strong technical reading and writing, workable in meetings \quad|\quad \textbf{Japanese:} Basic workplace conversation, studying for JLPT}
+\end{document}
