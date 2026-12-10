@@ -1,0 +1,16 @@
+{
+  "name": "Hà Văn Dũng — Fullstack Engineer & AI Applications",
+  "short_name": "Dung Ken",
+  "description": "Portfolio của Hà Văn Dũng — Fullstack Engineer chuyên .NET, React và Python, xây sản phẩm web/mobile từ đầu tới production.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070A12",
+  "theme_color": "#070A12",
+  "lang": "vi",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

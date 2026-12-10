@@ -1,397 +1,675 @@
 <!DOCTYPE html>
-<html lang="en">
+<!--
+  Ha Van Dung - portfolio
+  Code: MIT. Content, images and CV: all rights reserved. See LICENSE.
+  Hand-written, no framework. https://github.com/dungken/dungken.github.io
+-->
+<html lang="ja" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dung Ken | Backend Developer</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ha Van Dung (ハー・ヴァン・ズン) — フルスタックエンジニア / AIアプリケーション</title>
+<meta name="description" content="ハー・ヴァン・ズン（Ha Van Dung）— .NET、React、Python を中心に、Web とモバイルのプロダクトをゼロから本番稼働まで作るフルスタックエンジニア。AI をプロダクトに組み込みます。フリーランス・リモート案件を受付中。">
+<meta name="author" content="Ha Van Dung">
+<meta name="theme-color" content="#F6F8FC">
+<script>
+/* Resolve the theme before first paint so a light-mode visitor never sees a
+   dark flash. Kept inline and tiny on purpose; script.js owns it afterwards. */
+(function(){try{
+  var p=localStorage.getItem('theme');
+  if(p!=='dark'&&p!=='light'&&p!=='system')p='light';
+  var r=p==='system'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;
+  document.documentElement.dataset.theme=r;
+  document.documentElement.style.colorScheme=r;
+}catch(e){}})();
+</script>
+<link rel="canonical" href="https://dungken.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dungken.github.io/">
+<meta property="og:site_name" content="Ha Van Dung">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="Ha Van Dung (ハー・ヴァン・ズン) — フルスタックエンジニア / AIアプリケーション">
+<meta property="og:description" content="Web とモバイルのプロダクトをゼロから本番稼働まで。.NET、React、Python。AI は業務フローの中で本当に効く場所に組み込みます。">
+<meta property="og:image" content="https://dungken.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ha Van Dung — Fullstack Engineer, AI Applications">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ha Van Dung (ハー・ヴァン・ズン) — フルスタックエンジニア / AIアプリケーション">
+<meta name="twitter:description" content="Web とモバイルのプロダクトをゼロから本番稼働まで。.NET、React、Python。AI は業務フローの中で本当に効く場所に組み込みます。">
+<meta name="twitter:image" content="https://dungken.github.io/assets/og.png">
+
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ha Van Dung",
+  "alternateName": ["Hà Văn Dũng", "ハー・ヴァン・ズン", "Dung Ken"],
+  "url": "https://dungken.github.io/",
+  "image": "https://dungken.github.io/assets/og.png",
+  "jobTitle": "Fullstack Engineer, AI Applications",
+  "address": { "@type": "PostalAddress", "addressLocality": "Ho Chi Minh City", "addressCountry": "VN" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Transport and Communications, Ho Chi Minh City" },
+  "knowsAbout": [".NET", "ASP.NET Core", "React", "Vue.js", "Flutter", "Python", "FastAPI", "Java", "Spring Boot", "SQL Server", "PostgreSQL", "Clean Architecture", "CQRS", "Large Language Models", "Retrieval Augmented Generation"],
+  "knowsLanguage": ["vi", "en", "ja"],
+  "sameAs": [
+    "https://github.com/dungken",
+    "https://www.linkedin.com/in/dungdev",
+    "https://www.youtube.com/@dungken2112",
+    "https://www.facebook.com/dunke3n",
+    "https://dunghoctiengnhat.com"
+  ]
+}
+</script>
 </head>
-<body class="dark-theme">
-    <div class="plus-grid-background"></div>
-    <div id="mouse-glow" class="mouse-glow"></div>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol><symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></symbol><symbol id="i-bot" viewBox="0 0 24 24"><path d="M12 8V4H8" /> <rect width="16" height="12" x="4" y="8" rx="2" /> <path d="M2 14h2" /> <path d="M20 14h2" /> <path d="M15 13v2" /> <path d="M9 13v2" /></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4" /> <path d="M16 2v4" /> <rect width="18" height="18" x="3" y="4" rx="2" /> <path d="M3 10h18" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" /> <path d="m6 8-4 4 4 4" /> <path d="m14.5 4-5 16" /></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><path d="M12 20v2" /> <path d="M12 2v2" /> <path d="M17 20v2" /> <path d="M17 2v2" /> <path d="M2 12h2" /> <path d="M2 17h2" /> <path d="M2 7h2" /> <path d="M20 12h2" /> <path d="M20 17h2" /> <path d="M20 7h2" /> <path d="M7 20v2" /> <path d="M7 2v2" /> <rect x="4" y="4" width="16" height="16" rx="2" /> <rect x="8" y="8" width="8" height="8" rx="1" /></symbol><symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2" /> <line x1="2" x2="22" y1="10" y2="10" /></symbol><symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5V19A9 3 0 0 0 21 19V5" /> <path d="M3 12A9 3 0 0 0 21 12" /></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol><symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol><symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></symbol><symbol id="i-git-branch" viewBox="0 0 24 24"><line x1="6" x2="6" y1="3" y2="15" /> <circle cx="18" cy="6" r="3" /> <circle cx="6" cy="18" r="3" /> <path d="M18 9a9 9 0 0 1-9 9" /></symbol><symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /> <path d="M9 18c-4.51 2-5-2-7-2" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol><symbol id="i-languages" viewBox="0 0 24 24"><path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol><symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></symbol><symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /> <rect width="4" height="12" x="2" y="9" /> <circle cx="4" cy="4" r="2" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /> <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /> <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" /> <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2" /> <rect width="20" height="8" x="2" y="14" rx="2" ry="2" /> <line x1="6" x2="6.01" y1="6" y2="6" /> <line x1="6" x2="6.01" y1="18" y2="18" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-terminal" viewBox="0 0 24 24"><path d="M12 19h8" /> <path d="m4 17 6-6-6-6" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978" /> <path d="M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978" /> <path d="M18 9h1.5a1 1 0 0 0 0-5H18" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6 9H4.5a1 1 0 0 1 0-5H6" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" /> <path d="m10 15 5-3-5-3z" /></symbol><symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol></defs></svg>
+<a class="skip-link" href="#main" data-i18n="skip_link">メインコンテンツへ移動</a>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
-    <header class="sticky-header">
-        <nav class="container">
-            <div class="logo">DUNG<span> KEN</span></div>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#about" data-i18n="nav_about">Giới thiệu</a></li>
-                <li><a href="#tech" data-i18n="tech_title">Kỹ năng</a></li>
-                <li><a href="#experience" data-i18n="nav_experience">Kinh nghiệm</a></li>
-                <li><a href="#work" data-i18n="nav_work">Dự án</a></li>
-                <li><a href="https://dungdev.notion.site/BOOKS-RESOURCES-3162dbcf6d204bde8ef31cc0d62756a0" target="_blank" data-i18n="nav_books">Kệ Sách</a></li>
-                <li><a href="#contact" data-i18n="nav_contact">Liên hệ</a></li>
-            </ul>
-            <div class="nav-actions">
-                <button id="lang-toggle" class="btn-lang">EN</button>
-                <div class="social-top hide-mobile">
-                    <a href="https://github.com/dungken" target="_blank" title="GitHub"><i data-lucide="github"></i></a>
-                    <a href="https://linkedin.com/in/dungdev" target="_blank" title="LinkedIn"><i data-lucide="linkedin"></i></a>
-                </div>
-                <button id="mobile-menu-toggle" class="btn-mobile"><i data-lucide="menu"></i></button>
-            </div>
-        </nav>
-    </header>
+<header class="site-header" id="site-header">
+  <nav class="shell nav" aria-label="Chính">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" aria-hidden="true"><use href="#i-terminal"></use></svg>
+      <span>DUNG<em>KEN</em></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about" data-i18n="nav_about">プロフィール</a></li>
+      <li><a href="#skills" data-i18n="nav_skills">スキル</a></li>
+      <li><a href="#ai" data-i18n="nav_ai">AI</a></li>
+      <li><a href="#experience" data-i18n="nav_experience">経歴</a></li>
+      <li><a href="#work" data-i18n="nav_work">プロジェクト</a></li>
+      <li><a href="#leetcode" data-i18n="nav_leetcode">アルゴリズム</a></li>
+      <li><a href="#books" data-i18n="nav_books">本棚</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">お問い合わせ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="lang-switch" role="group" id="lang-switch" aria-label="Language">
+        <button type="button" data-lang="vi" aria-pressed="false">VI</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false" lang="ja">日本</button>
+      </div>
+      <button id="theme-toggle" class="btn-ghost btn-icon" type="button" aria-label="Theme">
+        <svg aria-hidden="true"><use href="#i-moon" id="theme-icon"></use></svg>
+      </button>
+      <a class="icon-link hide-sm" href="https://github.com/dungken" target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-github"></use></svg></a>
+      <a class="icon-link hide-sm" href="https://www.linkedin.com/in/dungdev" target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"></use></svg></a>
+      <button id="menu-toggle" class="btn-ghost btn-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <svg aria-hidden="true"><use href="#i-menu"></use></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+<div class="nav-scrim" id="nav-scrim" hidden></div>
 
-    <main>
-        <!-- HERO SECTION -->
-        <section id="hero" class="hero-section container reveal">
-            <div class="hero-content">
-                <div class="badge" data-i18n="hero_badge">JLPT N3 - Sẵn sàng Onsite</div>
-                <h1 class="gradient-text" data-i18n="hero_title">Software Engineer</h1>
-                <p data-i18n="hero_subtitle">Hello! I'm Ha Van Dung, a Backend Developer with expertise in building robust server-side applications. Proficient in .NET, Java, I specialize in creating scalable, secure, and efficient backend solutions. Excited about contributing to innovative projects and collaborating with dynamic teams. Let's connect!</p>
-                <div class="hero-btns">
-                    <a href="#experience" class="btn-primary">
-                        <span data-i18n="hero_cta">Xem Dự Án</span>
-                        <i data-lucide="arrow-right"></i>
-                    </a>
-                    <a href="CV_HaVanDung_Portfolio.pdf" target="_blank" class="btn-outline no-underline">
-                        <i data-lucide="download"></i> <span data-i18n="btn_download">Download CV</span>
-                    </a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="code-window glass-card">
-                    <div class="window-header">
-                        <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
-                    </div>
-                    <pre><code><span class="keyword">class</span> <span class="title">Developer</span> {
-  constructor() {
-    <span class="this">this</span>.name = <span class="string">"Van Dung Ha"</span>;
-    <span class="this">this</span>.role = <span class="string">"Software Engineer"</span>;
-    <span class="this">this</span>.focus = <span class="string">"Fullstack & AI"</span>;
-    <span class="this">this</span>.lang = <span class="string">"JLPT N3"</span>;
-  }
-}</code></pre>
-                </div>
-            </div>
-        </section>
+<main id="main">
+<span id="top"></span>
 
-        <!-- ABOUT SECTION -->
-        <section id="about" class="about-section container reveal">
-            <div class="section-header">
-                <h2 data-i18n="about_title">Về Tôi</h2>
-                <div class="line"></div>
-            </div>
-            <div class="about-grid">
-                <div class="about-text">
-                    <!-- <p data-i18n="about_content">Chào bạn! Tôi là Hà Văn Dũng...</p> -->
-                    
-                    <div class="extra-info">
-                        <div class="info-card glass-card reveal">
-                            <div class="info-card-header">
-                                <i data-lucide="graduation-cap" class="info-icon"></i>
-                                <h3 data-i18n="edu_title">Học Vấn</h3>
-                            </div>
-                            <p data-i18n="edu_uni">UTC</p>
-                            <p data-i18n="edu_major">Bachelor of Science in IT (2022 - 2026)</p>
-                        </div>
-                        <div class="info-card glass-card reveal">
-                            <div class="info-card-header">
-                                <i data-lucide="trophy" class="info-icon"></i>
-                                <h3 data-i18n="achieve_title">Giải thưởng</h3>
-                            </div>
-                            <div class="cert-grid">
-                                <div class="cert-item" onclick="openLightbox('nckh.png')">
-                                    <img src="nckh.png" alt="NCKH Certificate">
-                                    <span data-i18n="achieve_nckh">NCKH</span>
-                                </div>
-                                <div class="cert-item" onclick="openLightbox('icpc.png')">
-                                    <img src="icpc.png" alt="ICPC Certificate">
-                                    <span data-i18n="achieve_icpc">ICPC</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="info-card glass-card reveal">
-                            <div class="info-card-header">
-                                <i data-lucide="languages" class="info-icon"></i>
-                                <h3 data-i18n="lang_title">Ngôn ngữ</h3>
-                            </div>
-                            <p data-i18n="lang_vi">Vietnamese: Native</p>
-                            <p data-i18n="lang_en">English: Professional</p>
-                            <p data-i18n="lang_jp">Japanese: JLPT N3</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<!-- ======================= HERO ======================= -->
+<section class="hero shell" aria-labelledby="hero-name">
+  <div class="hero-copy">
+    <p class="status-pill reveal"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero_status">フリーランス・リモート案件を受付中</span></p>
+    <h1 id="hero-name" class="reveal" data-i18n="hero_name">ハー・ヴァン・ズン</h1>
+    <p class="hero-role reveal" data-i18n="hero_role">フルスタックエンジニア · AIアプリケーション</p>
+    <p class="hero-tagline reveal" data-i18n="hero_tagline">Web とモバイルのプロダクトを、ゼロから本番稼働まで作ります。.NET、React、Python が中心です。AI は見栄えのために後付けするチャットボットではなく、業務フローの中で本当に効く場所に組み込みます。</p>
+    <div class="hero-actions reveal">
+      <a class="btn btn-primary" href="#work"><span data-i18n="hero_cta_work">プロジェクトを見る</span><svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      <a class="btn btn-outline" href="#contact"><svg aria-hidden="true"><use href="#i-mail"></use></svg><span data-i18n="hero_cta_contact">仕事を依頼する</span></a>
+      <a class="btn btn-quiet" id="cv-link" href="CV_HaVanDung_JA.pdf" target="_blank" rel="noopener" download><svg aria-hidden="true"><use href="#i-download"></use></svg><span data-i18n="btn_download">CVをダウンロード (PDF)</span></a>
+    </div>
+  </div>
 
-        <!-- TECH SECTION -->
-        <section id="tech" class="tech-section container reveal">
-            <div class="section-header">
-                <h2 data-i18n="tech_title">Kỹ Năng Kỹ Thuật</h2>
-                <div class="line"></div>
-            </div>
-            <div class="bento-grid">
-                <!-- Backend -->
-                <div class="grid-item glass-card reveal">
-                    <div class="tech-header">
-                        <div class="icon-box"><i data-lucide="server"></i></div>
-                        <h3 data-i18n="tech_backend">Backend</h3>
-                    </div>
-                    <div class="tech-tags">
-                        <span class="tech-badge"><i class="devicon-java-plain icon-java"></i> Java</span>
-                        <span class="tech-badge"><i class="devicon-spring-plain icon-spring"></i> Spring Boot</span>
-                        <span class="tech-badge"><i class="devicon-dot-net-plain icon-dotnet"></i> .NET 9</span>
-                        <span class="tech-badge"><i class="devicon-csharp-plain icon-csharp"></i> C#</span>
-                        <span class="tech-badge"><i data-lucide="shield-check"></i> Security</span>
-                        <span class="tech-badge"><i data-lucide="layers"></i> ABP</span>
-                    </div>
-                </div>
-                <!-- Frontend -->
-                <div class="grid-item glass-card reveal">
-                    <div class="tech-header">
-                        <div class="icon-box"><i data-lucide="layout"></i></div>
-                        <h3 data-i18n="tech_frontend">Frontend</h3>
-                    </div>
-                    <div class="tech-tags">
-                        <span class="tech-badge"><i class="devicon-react-original icon-react"></i> React</span>
-                        <span class="tech-badge"><i class="devicon-vuejs-plain icon-vue"></i> Vue 3</span>
-                        <span class="tech-badge"><i class="devicon-flutter-plain icon-flutter"></i> Flutter</span>
-                        <span class="tech-badge"><i class="devicon-typescript-plain icon-typescript"></i> TypeScript</span>
-                        <span class="tech-badge"><i class="devicon-jquery-plain"></i> jQuery</span>
-                    </div>
-                </div>
-                <!-- Database & Tools -->
-                <div class="grid-item glass-card reveal">
-                    <div class="tech-header">
-                        <div class="icon-box"><i data-lucide="database"></i></div>
-                        <h3 data-i18n="tech_database">DB & Tools</h3>
-                    </div>
-                    <div class="tech-tags">
-                        <span class="tech-badge"><i class="devicon-mysql-plain icon-mysql"></i> MySQL</span>
-                        <span class="tech-badge"><i class="devicon-postgresql-plain icon-postgres"></i> PostgreSQL</span>
-                        <span class="tech-badge"><i class="devicon-microsoftsqlserver-plain icon-dotnet"></i> SQL Server</span>
-                        <span class="tech-badge"><i class="devicon-docker-plain icon-docker"></i> Docker</span>
-                        <span class="tech-badge"><i class="devicon-linux-plain"></i> Linux</span>
-                        <span class="tech-badge"><i class="devicon-git-plain"></i> Git</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <div class="hero-visual reveal">
+    <div class="code-card" id="code-card">
+      <div class="code-bar"><i></i><i></i><i></i><span>engineer.ts</span></div>
+      <pre><code><span class="c" data-i18n="code_comment">// 現在の立ち位置</span>
+<span class="k">const</span> <span class="v">dung</span> = {
+  <span class="p">role</span>: <span class="s">"Fullstack Engineer"</span>,
+  <span class="p">focus</span>: <span class="s">"AI Applications"</span>,
+  <span class="p">core</span>: [<span class="s">".NET"</span>, <span class="s">"React"</span>, <span class="s">"Python"</span>],
+  <span class="p">ships</span>: <span class="n">true</span>,
+};</code></pre>
+    </div>
+  </div>
 
-        <!-- EXPERIENCE SECTION -->
-        <section id="experience" class="experience-section container reveal">
-            <div class="section-header">
-                <h2 data-i18n="exp_title">Kinh Nghiệm</h2>
-                <div class="line"></div>
-            </div>
-            <div class="timeline-container">
-                <!-- SST -->
-                <div class="timeline-block reveal">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content glass-card">
-                        <div class="time-header">
-                            <a href="https://smartsports.vn/" target="_blank" class="company-link">
-                                Smart Sports Tablet - SST <i data-lucide="external-link" class="link-icon"></i>
-                            </a>
-                            <span class="period">01/2026 - Present</span>
-                        </div>
-                        <span class="role" data-i18n="exp_sst_role">Full Stack Engineer (Lead Backend)</span>
-                        <p data-i18n="exp_sst_desc"></p>
-                        <div class="exp-tech-stack">
-                            <span class="tech-tag"><i class="devicon-dot-net-plain"></i> .NET 9</span>
-                            <span class="tech-tag"><i data-lucide="layers"></i> Clean Arch</span>
-                            <span class="tech-tag"><i data-lucide="cpu"></i> IoT / TCP</span>
-                            <span class="tech-tag"><i data-lucide="database"></i> CQRS</span>
-                        </div>
-                    </div>
-                </div>
+  <dl class="stat-row reveal">
+    <div class="stat"><dt data-i18n="stat_exp_num">20</dt><dd data-i18n="stat_exp_label">ヶ月の実務経験・4社</dd></div>
+    <div class="stat"><dt data-i18n="stat_users_num">76K+</dt><dd data-i18n="stat_users_label">納品したシステムの利用者数</dd></div>
+    <div class="stat"><dt data-i18n="stat_award_num">2</dt><dd data-i18n="stat_award_label">学生学術研究 三等賞</dd></div>
+    <div class="stat"><dt data-i18n="stat_video_num">39</dt><dd data-i18n="stat_video_label">公開したアルゴリズム解説動画</dd></div>
+  </dl>
+</section>
 
-                <!-- UEH -->
-                <div class="timeline-block reveal">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content glass-card">
-                        <div class="time-header">
-                            <a href="https://vieclam.ueh.edu.vn" target="_blank" class="company-link">
-                                UEH University <i data-lucide="external-link" class="link-icon"></i>
-                            </a>
-                            <span class="period">07/2025 - 12/2025</span>
-                        </div>
-                        <span class="role" data-i18n="exp_ueh_role">Backend Developer (Migration Project)</span>
-                        <p data-i18n="exp_ueh_desc"></p>
-                        <div class="exp-tech-stack">
-                            <span class="tech-tag"><i class="devicon-dot-net-plain"></i> .NET 9</span>
-                            <span class="tech-tag"><i class="devicon-microsoftsqlserver-plain"></i> SQL Server</span>
-                            <span class="tech-tag"><i data-lucide="refresh-cw"></i> Migration</span>
-                        </div>
-                    </div>
-                </div>
+<!-- ======================= ABOUT ======================= -->
+<section id="about" class="shell section" aria-labelledby="about-h">
+  <header class="section-head reveal">
+    <p class="kicker" data-i18n="about_kicker">何を作り、どう働くか</p>
+    <h2 id="about-h" data-i18n="about_title">プロフィール</h2>
+  </header>
 
-                <!-- ITBee -->
-                <div class="timeline-block reveal">
-                    <div class="timeline-marker"></div>
-                    <div class="timeline-content glass-card">
-                        <div class="time-header">
-                            <a href="https://itbeesolutions.vn/" target="_blank" class="company-link">
-                                ITBee Solutions <i data-lucide="external-link" class="link-icon"></i>
-                            </a>
-                            <span class="period">04/2025 - 06/2025</span>
-                        </div>
-                        <span class="role" data-i18n="exp_itbee_role">Backend Developer Intern</span>
-                        <p data-i18n="exp_itbee_desc"></p>
-                        <div class="exp-tech-stack">
-                            <span class="tech-tag"><i data-lucide="layers"></i> ABP Framework</span>
-                            <span class="tech-tag"><i data-lucide="shield-check"></i> Unit Testing</span>
-                            <span class="tech-tag"><i class="devicon-csharp-plain"></i> ASP.NET Core</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- WORK SECTION (PROJECTS) -->
-        <section id="work" class="projects-section container reveal">
-            <div class="section-header">
-                <h2 data-i18n="projects_title">Kinh Nghiệm Dự Án</h2>
-                <div class="line"></div>
-            </div>
-            <div class="projects-grid">
-                <div class="project-card glass-card reveal">
-                    <div class="project-info">
-                        <h3>UEH Job Portal</h3>
-                        <p data-i18n="project_ueh_desc">UEH Job Portal Ecosystem migration to .NET 9.</p>
-                        <div class="tags">
-                            <span><i class="devicon-dot-net-plain icon-dotnet"></i> .NET 9</span>
-                            <span><i data-lucide="layers"></i> CQRS</span>
-                            <span><i class="devicon-microsoftsqlserver-plain icon-dotnet"></i> SQL Server</span>
-                        </div>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://vieclam.ueh.edu.vn/" target="_blank" class="btn-sm"><i data-lucide="globe"></i> <span>Live</span></a>
-                        <button class="btn-sm outline project-detail-btn" data-project="ueh"><i data-lucide="info"></i> <span data-i18n="nav_about">Chi tiết</span></button>
-                    </div>
-                </div>
-                <div class="project-card glass-card reveal">
-                    <div class="project-info">
-                        <h3>VinCharge</h3>
-                        <p data-i18n="project_vincharge_desc">EV charging subscription platform for enterprise clients.</p>
-                        <div class="tags">
-                            <span><i class="devicon-java-plain icon-java"></i> Java 17</span>
-                            <span><i class="devicon-spring-plain icon-spring"></i> Spring Boot</span>
-                            <span><i data-lucide="credit-card"></i> VNPay</span>
-                        </div>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/dungken/vincharge-subscription" target="_blank" class="btn-sm"><i data-lucide="github"></i> <span data-i18n="project_view_code">Code</span></a>
-                        <button class="btn-sm outline project-detail-btn" data-project="vincharge"><i data-lucide="info"></i> <span data-i18n="nav_about">Chi tiết</span></button>
-                    </div>
-                </div>
-                <div class="project-card glass-card reveal">
-                    <div class="project-info">
-                        <h3>StuTrello</h3>
-                        <p data-i18n="project_trello_desc">StuTrello real-time task management system.</p>
-                        <div class="tags">
-                            <span><i class="devicon-nodejs-plain"></i> Node.js</span>
-                            <span><i data-lucide="zap"></i> Socket.IO</span>
-                            <span><i class="devicon-react-original icon-react"></i> React</span>
-                        </div>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://utc2-stutrello-taskboard-web.vercel.app/" target="_blank" class="btn-sm"><i data-lucide="globe"></i> <span>Live</span></a>
-                        <a href="https://github.com/dungken/stutrello-taskboard-web" target="_blank" class="btn-sm outline"><i data-lucide="github"></i> <span data-i18n="project_view_code">Code</span></a>
-                        <button class="btn-sm outline project-detail-btn" data-project="trello"><i data-lucide="info"></i> <span data-i18n="nav_about">Chi tiết</span></button>
-                    </div>
-                </div>
-                <div class="project-card glass-card reveal">
-                    <div class="project-info">
-                        <h3>SST Billiard</h3>
-                        <p data-i18n="project_billiard_desc">SST Billiard management (.NET 9, Clean Arch, CQRS).</p>
-                        <div class="tags">
-                            <span><i class="devicon-dot-net-plain icon-dotnet"></i> .NET 9</span>
-                            <span><i class="devicon-vuejs-plain icon-vue"></i> Vue 3</span>
-                            <span><i data-lucide="cpu"></i> IoT</span>
-                        </div>
-                    </div>
-                    <div class="project-links">
-                        <a href="https://github.com/dungken/MyResume" target="_blank" class="btn-sm"><i data-lucide="github"></i> <span data-i18n="project_view_code">Code</span></a>
-                        <button class="btn-sm outline project-detail-btn" data-project="billiard"><i data-lucide="info"></i> <span data-i18n="nav_about">Chi tiết</span></button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT SECTION -->
-        <section id="contact" class="contact-section container reveal">
-            <div class="section-header">
-                <h2 data-i18n="nav_contact">Liên hệ</h2>
-                <div class="line"></div>
-            </div>
-            
-            <div class="contact-card glass-card reveal">
-                <div class="contact-info-side">
-                    <h3 data-i18n="contact_connect">Kết nối với tôi</h3>
-                    <p data-i18n="contact_subtitle">Hãy kết nối để cùng tạo ra những điều tuyệt vời!</p>
-                    
-                    <div class="contact-methods">
-                        <a href="mailto:brave2112love@gmail.com" class="contact-method">
-                            <div class="method-icon"><i data-lucide="mail"></i></div>
-                            <div class="method-text">
-                                <span class="method-label">Email</span>
-                                <span class="method-value">brave2112love@gmail.com</span>
-                            </div>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="social-grid">
-                    <a href="https://linkedin.com/in/dungdev" target="_blank" class="social-card linkedin">
-                        <i class="devicon-linkedin-plain colored"></i>
-                        <span>LinkedIn</span>
-                    </a>
-                    <a href="https://github.com/dungken" target="_blank" class="social-card github">
-                        <i class="devicon-github-original"></i>
-                        <span>GitHub</span>
-                    </a>
-                    <a href="https://www.facebook.com/dunke3n" target="_blank" class="social-card facebook">
-                        <i class="devicon-facebook-plain colored"></i>
-                        <span>Facebook</span>
-                    </a>
-                    <a href="https://youtube.com/@dungkenn" target="_blank" class="social-card youtube">
-                        <svg viewBox="0 0 24 24" fill="currentColor" width="40" height="40" class="yt-svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                        <span>YouTube</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer container">
-        <div class="footer-grid">
-            <div class="footer-logo">DUNG<span> KEN</span></div>
-            <p data-i18n="footer_rights">© 2026 Van Dung Ha. All rights reserved.</p>
-            <div class="social-bottom">
-                <a href="https://linkedin.com/in/dungdev" target="_blank"><i data-lucide="linkedin"></i></a>
-                <a href="https://github.com/dungken" target="_blank"><i data-lucide="github"></i></a>
-                <a href="https://www.facebook.com/dunke3n" target="_blank"><i data-lucide="facebook"></i></a>
-                <a href="https://youtube.com/@dungkenn" target="_blank"><i data-lucide="youtube"></i></a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- MODALS -->
-    <div id="project-modal" class="modal">
-        <div class="modal-content glass-card">
-            <span class="close-modal" id="close-project-modal">&times;</span>
-            <div id="modal-body">
-                <h2 id="modal-title"></h2>
-                <p id="modal-desc" class="modal-detail-text"></p>
-                <div id="modal-tags" class="tags"></div>
-            </div>
-        </div>
+  <div class="about-top">
+    <div class="about-prose reveal">
+      <p class="lead" data-i18n="about_p1">フルスタックエンジニアとして、主に .NET と React を使い、AI の部分では Python を書いています。この約2年で性格の異なる4つの現場を経験しました。日本のオフショア企業でお客様と直接やり取りする仕事、実利用者76,000人を抱える大学システムの移行、そしてビリヤード業界向けにハードウェアとソフトウェアを組み合わせるスタートアップです。</p>
+      <div class="about-cols">
+        <p data-i18n="about_p2">関心があるのは、プロダクトを今風に見せるためにチャットボットを後付けすることではありません。入力のフィルタリング層、根拠を説明できるスコアリング、毎日手をかけずに回り続けるデータ収集パイプラインのように、AI が業務フローの正しい場所に入ることです。その周囲は、きれいなスキーマ、速いクエリ、意味のあるテストという地道なエンジニアリングで支える必要があります。</p>
+        <p data-i18n="about_p3">自分のプロダクトも設計から開発・運用まで一人で行っているので、何かをインターネットに出して動かし続ける本当のコストを理解しています。</p>
+      </div>
     </div>
 
-    <div id="lightbox" class="modal lightbox">
-        <div class="modal-content glass-card">
-            <span class="close-modal" onclick="closeLightbox()">&times;</span>
-            <img id="lightbox-img" src="" alt="Certificate Large">
+    <aside class="card facts reveal">
+      <h3 class="card-h"><svg aria-hidden="true"><use href="#i-briefcase"></use></svg><span data-i18n="about_facts_title">基本情報</span></h3>
+      <dl class="fact-list">
+        <div><dt data-i18n="fact_role_label">職種</dt><dd data-i18n="fact_role_value">フルスタックエンジニア · AIアプリケーション</dd></div>
+        <div><dt data-i18n="contact_location_label">所在地</dt><dd data-i18n="contact_location_value">ベトナム ホーチミン市</dd></div>
+        <div><dt data-i18n="fact_tz_label">タイムゾーン</dt><dd data-i18n="fact_tz_value">GMT+7 · 日本・ヨーロッパとの時差に柔軟に対応</dd></div>
+        <div><dt data-i18n="fact_status_label">ステータス</dt><dd class="fact-live"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero_status">フリーランス・リモート案件を受付中</span></dd></div>
+      </dl>
+      <ul class="lang-list">
+        <li><strong data-i18n="lang_vi">ベトナム語</strong><span data-i18n="lang_vi_lv">母語</span></li>
+        <li><strong data-i18n="lang_en">英語</strong><span data-i18n="lang_en_lv">技術文書の読み書きが得意、業務上のやり取りが可能</span></li>
+        <li><strong data-i18n="lang_jp">日本語</strong><span data-i18n="lang_jp_lv">基本的な業務会話、JLPT 学習中</span></li>
+      </ul>
+    </aside>
+  </div>
+
+  <div class="about-bottom">
+    <article class="card reveal">
+      <h3 class="card-h"><svg aria-hidden="true"><use href="#i-graduation-cap"></use></svg><span data-i18n="edu_title">学歴</span></h3>
+      <p class="line-strong" data-i18n="edu_degree">情報技術学士</p>
+      <p class="line-mute" data-i18n="edu_uni">ホーチミン市交通運輸大学</p>
+      <p class="edu-year" data-i18n="edu_year">2022 – 2026 · 卒業</p>
+      <p class="line-small" data-i18n="edu_thesis">卒業論文：AHP と WSM による IT 人材 CV の説明可能な多基準評価。</p>
+    </article>
+
+    <article class="card reveal awards">
+      <h3 class="card-h"><svg aria-hidden="true"><use href="#i-trophy"></use></svg><span data-i18n="achieve_title">受賞歴</span></h3>
+      <ul class="award-grid">
+        <li><button type="button" class="award" data-lightbox="assets/cert-nckh-2025-2026.webp" data-caption="Giải Ba NCKH 2025–2026">
+          <img src="assets/cert-nckh-2025-2026-thumb.webp" width="600" height="362" alt="" loading="lazy" decoding="async">
+          <span class="award-txt"><strong data-i18n="achieve_nckh26">学生学術研究 三等賞</strong><em data-i18n="achieve_nckh26_sub">2025–2026年度 · AHP/WSM による説明可能な CV 評価</em></span>
+          <span class="award-zoom" aria-hidden="true"><svg><use href="#i-sparkles"></use></svg></span>
+        </button></li>
+        <li><button type="button" class="award" data-lightbox="assets/cert-nckh-2023-2024.webp" data-caption="Giải Ba NCKH 2023–2024">
+          <img src="assets/cert-nckh-2023-2024-thumb.webp" width="600" height="397" alt="" loading="lazy" decoding="async">
+          <span class="award-txt"><strong data-i18n="achieve_nckh24">学生学術研究 三等賞</strong><em data-i18n="achieve_nckh24_sub">2023–2024年度 · 離散数学のオントロジー知識システム</em></span>
+          <span class="award-zoom" aria-hidden="true"><svg><use href="#i-sparkles"></use></svg></span>
+        </button></li>
+        <li><button type="button" class="award" data-lightbox="assets/cert-icpc-2024.webp" data-caption="ICPC Vietnam National 2024 — Honorable Mention">
+          <img src="assets/cert-icpc-2024-thumb.webp" width="600" height="420" alt="" loading="lazy" decoding="async">
+          <span class="award-txt"><strong data-i18n="achieve_icpc">ICPC Vietnam National 2024</strong><em data-i18n="achieve_icpc_sub">Honorable Mention · チーム UTC2_Fighter</em></span>
+          <span class="award-zoom" aria-hidden="true"><svg><use href="#i-sparkles"></use></svg></span>
+        </button></li>
+      </ul>
+      <p class="line-small award-hint" data-i18n="achieve_view">クリックすると賞状を表示します</p>
+    </article>
+  </div>
+</section>
+<!-- ======================= SKILLS ======================= -->
+<section id="skills" class="shell section" aria-labelledby="skills-h">
+  <header class="section-head reveal">
+    <p class="kicker" data-i18n="skills_kicker">長く見せるための一覧ではなく、習熟度で分けています</p>
+    <h2 id="skills-h" data-i18n="skills_title">スキル</h2>
+  </header>
+
+  <div class="skill-grid">
+    <article class="card skill-card tier-1 reveal">
+      <h3 class="card-h"><svg aria-hidden="true"><use href="#i-zap"></use></svg><span data-i18n="skill_core">日常的に使う</span></h3>
+      <p class="line-small" data-i18n="skill_core_note">最も速く、確実に書ける領域</p>
+      <ul class="chips">
+        <li><i class="devicon-csharp-plain colored"></i>C# / .NET 9</li>
+        <li><i class="devicon-dotnetcore-plain colored"></i>ASP.NET Core</li>
+        <li><i class="devicon-dot-net-plain colored"></i>EF Core</li>
+        <li><i class="devicon-react-original colored"></i>React</li>
+        <li><i class="devicon-typescript-plain colored"></i>TypeScript</li>
+        <li><i class="devicon-microsoftsqlserver-plain colored"></i>SQL Server</li>
+        <li><i class="devicon-python-plain colored"></i>Python</li>
+        <li><i class="devicon-fastapi-plain colored"></i>FastAPI</li>
+      </ul>
+    </article>
+
+    <article class="card skill-card tier-2 reveal">
+      <h3 class="card-h"><svg aria-hidden="true"><use href="#i-rocket"></use></svg><span data-i18n="skill_prod">本番環境で使用済み</span></h3>
+      <p class="line-small" data-i18n="skill_prod_note">リリースし、深夜2時に不具合も直した</p>
+      <ul class="chips">
+        <li><i class="devicon-vuejs-plain colored"></i>Vue 3</li>
+        <li><i class="devicon-flutter-plain colored"></i>Flutter / BLoC</li>
+        <li><i class="devicon-java-plain colored"></i>Java 17</li>
+        <li><i class="devicon-spring-plain colored"></i>Spring Boot</li>
+        <li><i class="devicon-postgresql-plain colored"></i>PostgreSQL</li>
+        <li><i class="devicon-mysql-plain colored"></i>MySQL</li>
+        <li><i class="devicon-mongodb-plain colored"></i>MongoDB</li>
+        <li><i class="devicon-nodejs-plain colored"></i>Node.js</li>
+        <li><svg aria-hidden="true"><use href="#i-zap"></use></svg>SignalR</li>
+        <li><i class="devicon-docker-plain colored"></i>Docker</li>
+      </ul>
+    </article>
+
+    <article class="card skill-card tier-3 reveal">
+      <h3 class="card-h"><svg aria-hidden="true"><use href="#i-bot"></use></svg><span data-i18n="skill_ai">AI と自動化</span></h3>
+      <p class="line-small" data-i18n="skill_ai_note">プロダクトの中でも、開発プロセスの中でも</p>
+      <ul class="chips">
+        <li><svg aria-hidden="true"><use href="#i-sparkles"></use></svg>LLM API (OpenAI, Groq)</li>
+        <li><svg aria-hidden="true"><use href="#i-layers"></use></svg>RAG &amp; ontology</li>
+        <li><svg aria-hidden="true"><use href="#i-workflow"></use></svg>Prompt pipeline</li>
+        <li><svg aria-hidden="true"><use href="#i-shield-check"></use></svg>OpenClaw hooks</li>
+        <li><svg aria-hidden="true"><use href="#i-terminal"></use></svg>Claude Code / Copilot</li>
+        <li><svg aria-hidden="true"><use href="#i-refresh-cw"></use></svg>Crawler &amp; scheduler</li>
+      </ul>
+    </article>
+
+    <article class="card skill-card tier-4 reveal">
+      <h3 class="card-h"><svg aria-hidden="true"><use href="#i-wrench"></use></svg><span data-i18n="skill_craft">アーキテクチャと品質</span></h3>
+      <p class="line-small" data-i18n="skill_craft_note">プロダクトの寿命を決めるもの</p>
+      <ul class="chips">
+        <li><svg aria-hidden="true"><use href="#i-layers"></use></svg>Clean Architecture</li>
+        <li><svg aria-hidden="true"><use href="#i-workflow"></use></svg>CQRS / MediatR</li>
+        <li><svg aria-hidden="true"><use href="#i-shield-check"></use></svg>JWT / OAuth2 / RBAC</li>
+        <li><svg aria-hidden="true"><use href="#i-circle-check"></use></svg>NUnit · Moq · FluentAssertions</li>
+        <li><i class="devicon-git-plain colored"></i>Git · CI/CD</li>
+        <li><i class="devicon-linux-plain colored"></i>Linux</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= AI ======================= -->
+<section id="ai" class="shell section" aria-labelledby="ai-h">
+  <header class="section-head reveal">
+    <p class="kicker" data-i18n="ai_kicker">チャットボット1つではなく、3つの層で</p>
+    <h2 id="ai-h" data-i18n="ai_title">AI の使い方</h2>
+  </header>
+  <div class="ai-grid">
+    <article class="card ai-card reveal">
+      <span class="ai-num" aria-hidden="true">01</span>
+      <h3 class="card-h"><svg aria-hidden="true"><use href="#i-sparkles"></use></svg><span data-i18n="ai_1_title">プロダクトに組み込む AI</span></h3>
+      <p data-i18n="ai_1_desc">8つの次元それぞれについて根拠を説明できる CV スコアリング、段階的な CV と求人票のマッチング、LLM によるバッチランキング。IVC ISB Japan の社内チャットボット案件では、ユーザー入力のフィルタリング層を2段構成（まずキーワード、次に AI による判定）で実装しました。</p>
+    </article>
+    <article class="card ai-card reveal">
+      <span class="ai-num" aria-hidden="true">02</span>
+      <h3 class="card-h"><svg aria-hidden="true"><use href="#i-terminal"></use></svg><span data-i18n="ai_2_title">開発プロセスの中の AI</span></h3>
+      <p data-i18n="ai_2_desc">Claude Code や Copilot を、おもちゃではなく工程の一部として使っています。テスト生成、まとまった単位のリファクタリング、大規模コードベースでの不具合追跡、引き継ぎ時に他人のコードを素早く把握する用途です。マージ前には必ず自分で読み直します。</p>
+    </article>
+    <article class="card ai-card reveal">
+      <span class="ai-num" aria-hidden="true">03</span>
+      <h3 class="card-h"><svg aria-hidden="true"><use href="#i-workflow"></use></svg><span data-i18n="ai_3_title">繰り返し作業の自動化</span></h3>
+      <p data-i18n="ai_3_desc">複数ソースから求人票を収集するクローラー。正規化、ソース横断の重複排除、データ品質スコアリング、スケジュール実行まで行います。OpenClaw のフィルタリングフック。UEH システムのメールキューを処理するバックグラウンドジョブ。</p>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= EXPERIENCE ======================= -->
+<section id="experience" class="shell section" aria-labelledby="exp-h">
+  <header class="section-head reveal">
+    <p class="kicker" data-i18n="exp_kicker">4つの環境、4種類の課題</p>
+    <h2 id="exp-h" data-i18n="exp_title">経歴</h2>
+  </header>
+
+  <ol class="timeline">
+    <li class="tl-item reveal">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="card tl-card">
+        <div class="tl-top">
+          <h3><a href="https://isb-vietnam.com.vn/" target="_blank" rel="noopener">IVC ISB Japan<svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></h3>
+          <span class="period">09/2026 – 10/2026</span>
         </div>
+        <p class="role" data-i18n="exp_isb_role">フルスタック開発者 (.NET / React)</p>
+        <p class="role-type" data-i18n="exp_isb_type">正社員 · ホーチミン市</p>
+        <p class="bullets" data-i18n="exp_isb_desc">- 医療クリニック向けの予約システムで、日本のお客様と直接やり取りしながら開発。
+- バックエンド、バックグラウンドジョブ、クエリ最適化、ページング、テストと、複数の層にまたがるタスクを担当。
+- 社内 R&amp;D プロジェクトにも参加。マーケティング向けの Web ログ収集・分析とチャットボットを扱いました。
+- チャットボットと OpenClaw の連携フローを実装し、ユーザー入力を2段階（キーワード判定 → AI 判定）でフィルタリングするフックを作成。</p>
+        <ul class="tags"><li>.NET</li><li>React</li><li>SQL</li><li>Background jobs</li><li>OpenClaw</li><li>LLM filtering</li></ul>
+      </article>
+    </li>
+
+    <li class="tl-item reveal">
+      <div class="tl-dot is-live" aria-hidden="true"></div>
+      <article class="card tl-card">
+        <div class="tl-top">
+          <h3><a href="https://smartsports.vn/" target="_blank" rel="noopener">Smart Sports Tablet — SST<svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></h3>
+          <span class="period is-live">01/2026 – <span data-i18n="exp_present">現在</span></span>
+        </div>
+        <p class="role" data-i18n="exp_sst_role">フルスタックエンジニア (.NET / Vue / Flutter)</p>
+        <p class="role-type" data-i18n="exp_sst_type">正社員 · リモート · 3名チーム</p>
+        <p class="bullets" data-i18n="exp_sst_desc">- ビリヤードの大会・店舗管理プラットフォームのフルスタック部分を担当。テックリードとモバイル担当との3名体制です。
+- 大会運営、試合のスコアリング、抽選、シングル／ダブルイリミネーションのトーナメント表、シフト、勤怠、給与、会員管理を、Clean Architecture と CQRS/MediatR により .NET 9 上に構築。
+- SignalR で複数タブレット間のスコアをリアルタイム同期。重複操作を防ぐ冪等性と、回線が不安定なときの自動再接続を実装。
+- Flutter と BLoC/Cubit、SQLite でタブレットアプリの画面フローを開発。Gradle/JNI のパッケージング問題も解決しました。
+- NUnit、Moq、FluentAssertions で業務ロジックのテストを作成。</p>
+        <ul class="tags"><li>.NET 9</li><li>CQRS / MediatR</li><li>Vue 3</li><li>Flutter</li><li>SignalR</li><li>SQL Server</li><li>NUnit</li></ul>
+      </article>
+    </li>
+
+    <li class="tl-item reveal">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="card tl-card">
+        <div class="tl-top">
+          <h3><a href="https://vieclam.ueh.edu.vn/" target="_blank" rel="noopener">UEH University<svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></h3>
+          <span class="period">08/2025 – 12/2025</span>
+        </div>
+        <p class="role" data-i18n="exp_ueh_role">バックエンド開発者</p>
+        <p class="role-type" data-i18n="exp_ueh_type">パートタイム · リモート · 単独開発（シニアレビューあり）</p>
+        <p class="bullets" data-i18n="exp_ueh_desc">- ホーチミン市経済大学の就職ポータルを刷新。応募者向けと管理者向けの2つのポータルを、旧 .NET から .NET 9 へ移行しました。
+- 76,000人以上の応募者と3,000社を支える60以上の SQL Server テーブルを扱い、マイグレーション、バックアップ、データ整合性の担保を実施。
+- CQRS/MediatR、FluentValidation、AutoMapper で採用フローを実装し、バックグラウンドキュー経由のメール送信サービスを構築。
+- すべてのコードはシニアのレビューを通し、お客様のアーキテクチャとリリース手順に従いました。</p>
+        <ul class="tags"><li>.NET 9</li><li>SQL Server</li><li>CQRS</li><li>FluentValidation</li><li>Migration</li></ul>
+      </article>
+    </li>
+
+    <li class="tl-item reveal">
+      <div class="tl-dot" aria-hidden="true"></div>
+      <article class="card tl-card">
+        <div class="tl-top">
+          <h3><a href="https://itbeesolutions.vn/" target="_blank" rel="noopener">ITBee Solutions<svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></h3>
+          <span class="period">04/2025 – 06/2025</span>
+        </div>
+        <p class="role" data-i18n="exp_itbee_role">バックエンド開発インターン</p>
+        <p class="role-type" data-i18n="exp_itbee_type">インターン · パートタイム</p>
+        <p class="bullets" data-i18n="exp_itbee_desc">- ABP Framework と ASP.NET Core を用いた大規模 Web アプリケーションの開発に参加。
+- データベーススキーマを設計し、ユニットテストを作成してカバレッジ80%以上を維持。
+- Agile/Scrum の進め方と、会社のコードレビュー基準を習得しました。</p>
+        <ul class="tags"><li>ABP Framework</li><li>ASP.NET Core</li><li>Unit Testing</li><li>Agile</li></ul>
+      </article>
+    </li>
+  </ol>
+</section>
+<!-- ======================= PROJECTS ======================= -->
+<section id="work" class="shell section" aria-labelledby="work-h">
+  <header class="section-head reveal">
+    <p class="kicker" data-i18n="projects_kicker">最も時間をかけた4つ</p>
+    <h2 id="work-h" data-i18n="projects_title">プロジェクト</h2>
+  </header>
+
+  <div class="proj-grid">
+
+    <article class="proj reveal" data-project="cv">
+      <div class="proj-shot">
+        <img src="assets/cover-cv.webp" width="1280" height="800" loading="lazy" decoding="async"
+             alt="Giao diện CV Assistant: điểm sức khoẻ CV 87/100 theo 8 chiều" style="background-image:url(assets/blur-cv.webp)">
+      </div>
+      <div class="proj-body">
+        <p class="proj-tag" data-i18n="proj_cv_tag">卒業論文 · 学生学術研究 三等賞 2025–2026</p>
+        <h3 data-i18n="proj_cv_name">CV Assistant</h3>
+        <p class="proj-short" data-i18n="proj_cv_short">IT 人材向けの多基準 CV 評価システム。8次元、AHP による重み付け、WSM での統合、すべてのスコアに説明がつきます。</p>
+        <ul class="tags"><li>Python 3.12</li><li>FastAPI</li><li>React 19</li><li>PostgreSQL</li><li>Groq Llama 3.3 70B</li><li>Docker</li></ul>
+        <div class="proj-links">
+          <a class="btn btn-sm btn-primary" href="https://cv-assistant-7yr.pages.dev/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-globe"></use></svg><span data-i18n="proj_live">サイトを見る</span></a>
+          <a class="btn btn-sm btn-outline" href="https://github.com/dungken/cv-assistant" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"></use></svg><span data-i18n="proj_code">ソースコード</span></a>
+          <button class="btn btn-sm btn-quiet js-detail" type="button" data-project="cv"><svg aria-hidden="true"><use href="#i-info"></use></svg><span data-i18n="proj_detail">詳細</span></button>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj reveal" data-project="jp">
+      <div class="proj-shot">
+        <img src="assets/cover-jp.webp" width="1280" height="800" loading="lazy" decoding="async"
+             alt="Trang chủ DungKen Nihongo với bài kiểm tra từ vựng tiếng Nhật" style="background-image:url(assets/blur-jp.webp)">
+      </div>
+      <div class="proj-body">
+        <p class="proj-tag" data-i18n="proj_jp_tag">個人プロダクト · 運用中</p>
+        <h3 data-i18n="proj_jp_name">DungKen Nihongo</h3>
+        <p class="proj-short" data-i18n="proj_jp_short">かな文字から JLPT N2 までの日本語自習プラットフォーム。間隔反復に対応し、アプリとしてインストールできます。</p>
+        <ul class="tags"><li>React</li><li>Vite</li><li>PWA</li><li>Python</li><li>Spaced repetition</li></ul>
+        <div class="proj-links">
+          <a class="btn btn-sm btn-primary" href="https://dunghoctiengnhat.com" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-globe"></use></svg><span data-i18n="proj_live">サイトを見る</span></a>
+          <button class="btn btn-sm btn-quiet js-detail" type="button" data-project="jp"><svg aria-hidden="true"><use href="#i-info"></use></svg><span data-i18n="proj_detail">詳細</span></button>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj reveal" data-project="sst">
+      <div class="proj-shot">
+        <img src="assets/cover-sst.webp" width="1280" height="800" loading="lazy" decoding="async"
+             alt="Bảng điều khiển quản trị SST Billiard với thống kê giải đấu" style="background-image:url(assets/blur-sst.webp)">
+      </div>
+      <div class="proj-body">
+        <p class="proj-tag" data-i18n="proj_sst_tag">商用プロダクト · 開発中</p>
+        <h3 data-i18n="proj_sst_name">SST Billiard Platform</h3>
+        <p class="proj-short" data-i18n="proj_sst_short">ビリヤード店向けの大会・店舗管理プラットフォーム。管理 Web、タブレットアプリ、スコアのリアルタイム同期。</p>
+        <ul class="tags"><li>.NET 9</li><li>Clean Arch</li><li>CQRS</li><li>Vue 3</li><li>Flutter</li><li>SignalR</li></ul>
+        <div class="proj-links">
+          <span class="btn btn-sm btn-locked"><svg aria-hidden="true"><use href="#i-shield-check"></use></svg><span data-i18n="proj_private">ソースは NDA 対象</span></span>
+          <button class="btn btn-sm btn-quiet js-detail" type="button" data-project="sst"><svg aria-hidden="true"><use href="#i-info"></use></svg><span data-i18n="proj_detail">詳細</span></button>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj reveal" data-project="ueh">
+      <div class="proj-shot">
+        <img src="assets/cover-ueh.webp" width="1280" height="800" loading="lazy" decoding="async"
+             alt="Cổng thông tin việc làm UEH" style="background-image:url(assets/blur-ueh.webp)">
+      </div>
+      <div class="proj-body">
+        <p class="proj-tag" data-i18n="proj_ueh_tag">移行プロジェクト · ホーチミン市経済大学</p>
+        <h3 data-i18n="proj_ueh_name">UEH Job Portal</h3>
+        <p class="proj-short" data-i18n="proj_ueh_short">76,000人以上の応募者と3,000社が使う就職ポータルを、旧 .NET から .NET 9 へ移行しました。</p>
+        <ul class="tags"><li>.NET 9</li><li>ASP.NET Core</li><li>SQL Server</li><li>CQRS</li><li>jQuery</li></ul>
+        <div class="proj-links">
+          <a class="btn btn-sm btn-primary" href="https://vieclam.ueh.edu.vn/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-globe"></use></svg><span data-i18n="proj_live">サイトを見る</span></a>
+          <span class="btn btn-sm btn-locked"><svg aria-hidden="true"><use href="#i-shield-check"></use></svg><span data-i18n="proj_private">ソースは NDA 対象</span></span>
+          <button class="btn btn-sm btn-quiet js-detail" type="button" data-project="ueh"><svg aria-hidden="true"><use href="#i-info"></use></svg><span data-i18n="proj_detail">詳細</span></button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <h3 class="sub-head reveal" data-i18n="proj_more_title">その他のプロジェクト</h3>
+  <div class="mini-grid">
+    <article class="card mini reveal">
+      <h4><svg aria-hidden="true"><use href="#i-smartphone"></use></svg><span data-i18n="proj_speak_name">Speaking English with AI</span></h4>
+      <p data-i18n="proj_speak_short">シーン別に英会話を練習できる Flutter アプリ。録音し、文字起こしし、発音・文法・語彙・流暢さについて AI がフィードバックします。Clean Architecture と BLoC を用い、4名チームで開発しました。</p>
+      <ul class="tags"><li>Flutter</li><li>BLoC</li><li>Clean Arch</li><li>AI feedback</li></ul>
+      <a class="mini-link" href="https://github.com/dungken/MyResume/tree/master/Frontend/speaking-english-with-ai" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"></use></svg><span data-i18n="proj_code">ソースコード</span></a>
+    </article>
+
+    <article class="card mini reveal">
+      <h4><svg aria-hidden="true"><use href="#i-layers"></use></svg><span data-i18n="proj_onto_name">オントロジー知識システム</span></h4>
+      <p data-i18n="proj_onto_short">離散数学の問題解決をオントロジーで支援する Web システム。理論、例題、記事、ディスカッションを備えます。Java Spring Boot、React 18、MySQL。2023–2024年度の学生学術研究 三等賞を受賞しました。</p>
+      <ul class="tags"><li>Java</li><li>Spring Boot</li><li>React 18</li><li>MySQL</li></ul>
+      <a class="mini-link" href="https://github.com/dungken/MyResume/tree/master/Frontend/scientific-research" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"></use></svg><span data-i18n="proj_code">ソースコード</span></a>
+    </article>
+
+    <article class="card mini reveal">
+      <h4><svg aria-hidden="true"><use href="#i-credit-card"></use></svg><span data-i18n="proj_vin_name">VinCharge</span></h4>
+      <p data-i18n="proj_vin_short">EV 充電のサブスクリプションと課金のプラットフォーム。Java 17、Spring Boot、PostgreSQL、Flutter アプリ。VNPay を HMAC-SHA512 署名と IPN で連携し、取引をリアルタイムに確定します。</p>
+      <ul class="tags"><li>Java 17</li><li>Spring Boot</li><li>VNPay</li><li>Flutter</li></ul>
+      <a class="mini-link" href="https://github.com/dungken/vincharge-subscription" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"></use></svg><span data-i18n="proj_code">ソースコード</span></a>
+    </article>
+  </div>
+</section>
+
+<!-- ======================= LEETCODE ======================= -->
+<section id="leetcode" class="shell section" aria-labelledby="lc-h">
+  <header class="section-head reveal">
+    <p class="kicker" data-i18n="lc_kicker">Top Interview 150 を YouTube で解説しています</p>
+    <h2 id="lc-h" data-i18n="lc_title">アルゴリズム</h2>
+  </header>
+
+  <div class="lc-wrap reveal">
+    <p class="lc-desc" data-i18n="lc_desc">Top Interview 150 の各問題を Java で解説する、自分で撮影したシリーズです。解法の着想から動くコードまでを扱います。全39本。</p>
+    <div class="lc-videos">
+      <figure class="yt" data-yt="JjpZ3l6eFXI">
+        <button class="yt-btn" type="button" aria-label="Phát video: 01. Merge Sorted Array">
+          <img src="https://i.ytimg.com/vi/JjpZ3l6eFXI/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt="">
+          <span class="yt-play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span>
+        </button>
+        <figcaption><span class="yt-idx">01</span><span data-i18n="lc_video1">Merge Sorted Array</span></figcaption>
+      </figure>
+      <figure class="yt" data-yt="H_IFznAV41I">
+        <button class="yt-btn" type="button" aria-label="Phát video: 31. Longest Substring Without Repeating Characters">
+          <img src="https://i.ytimg.com/vi/H_IFznAV41I/hqdefault.jpg" width="480" height="360" loading="lazy" decoding="async" alt="">
+          <span class="yt-play" aria-hidden="true"><svg><use href="#i-play"></use></svg></span>
+        </button>
+        <figcaption><span class="yt-idx">31</span><span data-i18n="lc_video2">Longest Substring Without Repeating Characters</span></figcaption>
+      </figure>
+    </div>
+    <div class="lc-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/playlist?list=PLrEoeRRboYhRz-AeW0fG14TK8Z-iD80tU" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"></use></svg><span data-i18n="lc_watch_full">プレイリスト全体を見る</span></a>
+      <a class="btn btn-outline" href="https://www.youtube.com/@dungken2112" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg><span data-i18n="lc_channel">YouTube チャンネル</span></a>
+    </div>
+  </div>
+</section>
+<!-- ======================= BOOKS ======================= -->
+<section id="books" class="shell section" aria-labelledby="books-h">
+  <header class="section-head reveal">
+    <p class="kicker" data-i18n="books_kicker">読んだ本と、残している記録</p>
+    <h2 id="books-h" data-i18n="books_title">本棚</h2>
+  </header>
+
+  <p class="books-desc reveal" data-i18n="books_desc">Notion に本棚を作り、1冊ごとに読書メモのページを残しています。評価は正直につけていて、途中でやめた本も載せています。</p>
+
+  <ul class="book-grid">
+    <li class="card book reveal">
+      <div class="book-top">
+        <span class="book-state is-reading" data-i18n="books_status_reading">読書中</span>
+      </div>
+      <h3>Thinking, Fast and Slow</h3>
+      <p class="book-author">Daniel Kahneman</p>
+      <ul class="tags"><li>Philosophy</li><li>Behavioral Science</li><li>Behavioral Economics</li></ul>
+    </li>
+    <li class="card book reveal">
+      <div class="book-top">
+        <span class="book-state is-done" data-i18n="books_status_finished">読了</span>
+        <span class="book-rate" aria-label="4 / 5"><b>★★★★</b>☆</span>
+      </div>
+      <h3>Make Your Bed</h3>
+      <p class="book-author">William H. McRaven</p>
+      <ul class="tags"><li>Non-Fiction</li><li>Skill Books</li><li>Philosophy</li></ul>
+    </li>
+    <li class="card book reveal">
+      <div class="book-top">
+        <span class="book-state is-done" data-i18n="books_status_finished">読了</span>
+        <span class="book-rate" aria-label="3 / 5"><b>★★★</b>☆☆</span>
+      </div>
+      <h3>Tuesdays with Morrie</h3>
+      <p class="book-author">Mitch Albom</p>
+      <ul class="tags"><li>Fiction</li><li>Philosophy</li></ul>
+    </li>
+  </ul>
+
+  <div class="books-cta reveal">
+    <a class="btn btn-outline" href="https://dungdev.notion.site/BOOKS-RESOURCES-3162dbcf6d204bde8ef31cc0d62756a0" target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+      <span data-i18n="books_read_full">Notion で全文を読む</span>
+    </a>
+  </div>
+</section>
+
+<!-- ======================= CONTACT ======================= -->
+<section id="contact" class="shell section" aria-labelledby="contact-h">
+  <header class="section-head reveal">
+    <p class="kicker" data-i18n="contact_kicker">フリーランス、リモート、正社員のいずれも歓迎します</p>
+    <h2 id="contact-h" data-i18n="contact_title">お問い合わせ</h2>
+  </header>
+
+  <div class="contact-card card reveal">
+    <div class="contact-main">
+      <p class="contact-lead" data-i18n="contact_lead">ゼロから本番まで作る必要があるプロダクト、あるいは一度分解して作り直すべきレガシーシステムがありましたら、数行で構いませんのでご連絡ください。通常1日以内に返信します。</p>
+
+      <ul class="contact-list">
+        <li class="cm">
+          <span class="cm-ico"><svg aria-hidden="true"><use href="#i-mail"></use></svg></span>
+          <a class="cm-txt js-contact" data-kind="mailto" data-v="bW9jLmxpYW1nQDExMjJuZWtnbnVk" href="#contact">
+            <em data-i18n="contact_email_label">メール</em>
+            <strong><noscript>dungken2211 [at] gmail [dot] com</noscript></strong>
+          </a>
+          <button class="copy-btn" type="button" data-copy-enc="bW9jLmxpYW1nQDExMjJuZWtnbnVk" aria-label="Copy email">
+            <svg aria-hidden="true"><use href="#i-copy"></use></svg>
+          </button>
+        </li>
+        <li class="cm">
+          <span class="cm-ico"><svg aria-hidden="true"><use href="#i-phone"></use></svg></span>
+          <a class="cm-txt js-contact" data-kind="tel" data-v="MTY0MDUyNzIzNDgr" data-vt="MTY0MCA1MjcgMjMgNDgr" href="#contact">
+            <em data-i18n="contact_phone_label">電話 / Zalo</em>
+            <strong><noscript>+84 32 725 04 61</noscript></strong>
+          </a>
+          <button class="copy-btn" type="button" data-copy-enc="MTY0MDUyNzIzNDgr" aria-label="Copy phone number">
+            <svg aria-hidden="true"><use href="#i-copy"></use></svg>
+          </button>
+        </li>
+        <li class="cm">
+          <span class="cm-ico"><svg aria-hidden="true"><use href="#i-map-pin"></use></svg></span>
+          <span class="cm-txt">
+            <em data-i18n="contact_location_label">所在地</em>
+            <strong data-i18n="contact_location_value">ベトナム ホーチミン市</strong>
+          </span>
+        </li>
+      </ul>
+      <p class="line-small" data-i18n="contact_remote_note">GMT+7 でリモート勤務。日本・ヨーロッパとの時差にも柔軟に対応します。</p>
     </div>
 
-    <script type="module" src="script.js"></script>
+    <div class="contact-side">
+      <a class="social s-github" href="https://github.com/dungken" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"></use></svg><span>GitHub</span></a>
+      <a class="social s-linkedin" href="https://www.linkedin.com/in/dungdev" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"></use></svg><span>LinkedIn</span></a>
+      <a class="social s-youtube" href="https://www.youtube.com/@dungken2112" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-youtube"></use></svg><span>YouTube</span></a>
+      <a class="social s-facebook" href="https://www.facebook.com/dunke3n" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-facebook"></use></svg><span>Facebook</span></a>
+      <a class="social s-nihongo" href="https://dunghoctiengnhat.com" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-globe"></use></svg><span>Nihongo</span></a>
+      <a class="social s-books" href="https://dungdev.notion.site/BOOKS-RESOURCES-3162dbcf6d204bde8ef31cc0d62756a0" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-briefcase"></use></svg><span data-i18n="nav_books">本棚</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-in">
+    <div>
+      <p class="brand footer-brand">DUNG<em>KEN</em></p>
+      <p class="line-small" data-i18n="footer_tagline">フルスタックエンジニア · AIアプリケーション</p>
+    </div>
+    <p class="line-small" data-i18n="footer_built">HTML・CSS・JavaScript のみで手書きしています。フレームワークは使っていません。</p>
+    <p class="line-small" data-i18n="footer_rights">© 2026 Ha Van Dung.</p>
+  </div>
+</footer>
+
+<button id="to-top" class="to-top" type="button" aria-label="Lên đầu trang" hidden>
+  <svg aria-hidden="true"><use href="#i-arrow-up"></use></svg>
+</button>
+
+<!-- ======================= MODALS ======================= -->
+<div class="modal" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden>
+  <div class="modal-box card" role="document">
+    <button class="modal-x" type="button" data-close aria-label="Đóng"><svg aria-hidden="true"><use href="#i-x"></use></svg></button>
+    <div class="modal-head">
+      <p class="proj-tag" id="detail-tag"></p>
+      <h3 id="detail-title"></h3>
+    </div>
+    <div class="modal-body">
+      <div id="detail-gallery" class="detail-gallery"></div>
+      <p class="bullets" id="detail-body"></p>
+      <ul class="tags" id="detail-tags"></ul>
+      <div class="proj-links" id="detail-links"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Certificate" hidden>
+  <button class="modal-x" type="button" data-close aria-label="Đóng"><svg aria-hidden="true"><use href="#i-x"></use></svg></button>
+  <figure class="lb-fig">
+    <img id="lightbox-img" src="" alt="" decoding="async">
+    <figcaption id="lightbox-cap"></figcaption>
+  </figure>
+</div>
+
+<script type="module" src="script.js"></script>
 </body>
 </html>
